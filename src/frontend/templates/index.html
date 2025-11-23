@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz - Study Notes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Left Sidebar: Books -->
+        <aside class="sidebar left-sidebar">
+            <div class="sidebar-header">
+                <h2>📚 Library</h2>
+            </div>
+            
+            <div class="books-container">
+                <div class="upload-area">
+                    <input type="file" id="file-upload" accept=".pdf,.txt" hidden>
+                    <button id="upload-btn" class="secondary-btn small-btn">
+                        <span>📤 Upload Document</span>
+                    </button>
+                </div>
+                <p class="sidebar-subtitle">Select a book to start quiz</p>
+                <div id="books-list" class="books-list">
+                    <!-- Books injected via JS -->
+                    <div class="loading-spinner">Loading books...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>🧠 AI Study Quiz</h1>
+            </header>
+
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-card">
+                    <h2>Select a Book to Begin</h2>
+                    <div class="info-section">
+                        <h3>👈 Choose from your library</h3>
+                        <p>Select any document from the left sidebar to generate a new 10-question quiz tailored to its content.</p>
+                        
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <span class="icon">🤖</span>
+                                <span>AI-Generated Questions</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="icon">🎯</span>
+                                <span>Topic Tracking</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="icon">📖</span>
+                                <span>Source References</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="screen">
+                <div class="loader-content">
+                    <div class="spinner"></div>
+                    <h3>Generating Quiz...</h3>
+                    <p>AI is reading the book and creating questions.</p>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-header-info">
+                    <span id="active-book-badge" class="book-badge">Book Name</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="question-counter">Question 1 of 10</span>
+                </div>
+
+                <div class="question-card">
+                    <div class="topic-badge" id="current-topic">Topic</div>
+                    <h2 id="question-text">Question text?</h2>
+                    
+                    <div id="options-container" class="options-grid">
+                        <!-- Options injected -->
+                    </div>
+
+                    <div class="action-area">
+                        <button id="submit-btn" class="primary-btn" disabled>Submit Answer</button>
+                        <button id="next-btn" class="secondary-btn" style="display: none;">Next Question ➡</button>
+                    </div>
+
+                    <div id="feedback-area" class="feedback-area" style="display: none;">
+                        <!-- Feedback injected -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="screen">
+                <div class="results-card">
+                    <div class="celebration">🎉</div>
+                    <h2>Quiz Completed!</h2>
+                    
+                    <div class="final-score">
+                        <div class="score-circle">
+                            <span id="final-score-number">0/0</span>
+                            <span class="score-label">Score</span>
+                        </div>
+                    </div>
+
+                    <div class="results-summary">
+                        <h3>📚 Review Needed</h3>
+                        <p class="summary-subtitle">Check these sources for topics you missed:</p>
+                        <div id="source-review-list" class="source-list">
+                            <!-- Injected sources -->
+                        </div>
+                    </div>
+
+                    <button id="restart-btn" class="primary-btn">Choose Another Book</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Topics -->
+        <aside class="sidebar right-sidebar">
+            <div class="sidebar-header">
+                <h2>📊 Progress</h2>
+            </div>
+
+            <div class="score-mini">
+                <div class="score-label">Current Score</div>
+                <div class="score-value" id="mini-score">0 / 0</div>
+            </div>
+
+            <div class="topics-container">
+                <h3>Topic Mastery</h3>
+                <div id="topics-list" class="topics-list">
+                    <p class="empty-state">Start a quiz to track topics</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- PDF Modal -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modal-title">Source Document</h3>
+            <iframe id="pdf-frame" src="" width="100%" height="600px"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
